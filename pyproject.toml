@@ -1,0 +1,25 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--tb=short -q"
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = [
+    "agents",
+    "feature_engineering",
+    "ml",
+    "inference",
+    "decision_engine",
+    "rebalancer",
+    "actuators",
+    "execution_monitor",
+    "observability",
+]
+omit = ["tests/*", "scripts/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 60

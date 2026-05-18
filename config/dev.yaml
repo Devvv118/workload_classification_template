@@ -1,0 +1,22 @@
+# config/dev.yaml  — overrides base.yaml for local development
+kafka:
+  replication_factor: 1
+  num_partitions: 2
+
+mlflow:
+  tracking_uri: "http://localhost:5000"
+
+decision_engine:
+  move_budget:
+    max_concurrent_moves: 2
+  approval_required_above_gb: 10   # lower threshold for testing
+
+rebalancer:
+  dry_run: true                     # never actually move data in dev
+
+autoscaler:
+  auto_scale_enabled: false
+
+observability:
+  log_level: "DEBUG"
+  enable_tracing: false

@@ -1,0 +1,25 @@
+{
+  "type": "record",
+  "name": "VolumeMetric",
+  "namespace": "io.workload.telemetry",
+  "doc": "Raw per-volume IO telemetry emitted by the telemetry agent.",
+  "fields": [
+    { "name": "event_id",        "type": "string",          "doc": "UUID for this event" },
+    { "name": "timestamp_utc",   "type": "string",          "doc": "ISO-8601 UTC timestamp" },
+    { "name": "node_id",         "type": "string",          "doc": "Storage node identifier" },
+    { "name": "volume_id",       "type": "string",          "doc": "Volume / LUN identifier" },
+    { "name": "iops",            "type": "double",          "doc": "IO operations per second" },
+    { "name": "throughput_mbps", "type": "double",          "doc": "Throughput in MB/s" },
+    { "name": "latency_us",      "type": "double",          "doc": "Average latency in microseconds" },
+    { "name": "read_ratio",      "type": "double",          "doc": "Fraction of IOs that are reads [0,1]" },
+    { "name": "block_size_kb",   "type": "double",          "doc": "Average IO block size in KB" },
+    { "name": "queue_depth",     "type": "int",             "doc": "Outstanding IO queue depth" },
+    { "name": "disk_util_pct",   "type": "double",          "doc": "Disk utilisation percent [0,100]" },
+    {
+      "name": "workload_label",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Optional ground-truth workload label (POC/labelled datasets only)"
+    }
+  ]
+}

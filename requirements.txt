@@ -1,0 +1,66 @@
+#  Core 
+python-dotenv
+pydantic
+pydantic-settings
+structlog
+click
+
+#  Kafka 
+confluent-kafka
+fastavro           # Avro schema serialization
+jsonschema
+
+#  Feature Engineering 
+pandas
+numpy
+scipy
+pyarrow            # Parquet read/write
+duckdb             # Offline feature store queries
+
+#  Online Feature Store (Redis) 
+redis
+hiredis
+
+#  ML 
+scikit-learn
+xgboost
+lightgbm
+imbalanced-learn   # Class imbalance handling
+shap               # Explainability
+optuna              # Hyperparameter tuning
+joblib
+
+#  MLflow ─
+mlflow
+
+#  Forecasting 
+statsmodels
+prophet             # Optional; install separately if needed
+
+#  Inference Serving 
+fastapi
+uvicorn[standard]
+onnx
+onnxruntime
+skl2onnx            # sklearn → ONNX export
+httpx               # Async HTTP client for internal calls
+
+#  Observability 
+prometheus-client
+opentelemetry-sdk
+opentelemetry-exporter-otlp
+
+#  Database / Storage ─
+sqlalchemy
+psycopg2-binary     # Postgres (used by MLflow backend)
+alembic
+
+#  Testing 
+pytest
+pytest-asyncio
+pytest-cov
+faker
+
+#  Extras
+streamlit
+plotly

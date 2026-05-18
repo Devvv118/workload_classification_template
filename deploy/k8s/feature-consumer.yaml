@@ -1,0 +1,99 @@
+# deploy/k8s/feature-consumer.yaml
+# Feature Engineering Consumer + Telemetry Agent deployments
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feature-engineering-consumer
+  namespace: io-platform
+  labels:
+    app: feature-engineering-consumer
+    component: streaming
+spec:
+  replicas: 2    # scale with Kafka partition count (max = num_partitions / 2)
+  selector:
+    matchLabels:
+      app: feature-engineering-consumer
+  template:
+    metadata:
+      labels:
+        app: feature-engineering-consumer
+        component: streaming
+    spec:
+      containers:
+        - name: consumer
+          image: your-registry/io-workload-platform:latest
+          command:
+            - python
+            - -m
+            - feature_engineering.streaming.consumer
+          envFrom:
+            - configMapRef:
+                name: io-platform-config
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import sys; sys.exit(0)"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+
+---
+# DaemonSet: one telemetry agent per storage node
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: telemetry-agent
+  namespace: io-platform
+  labels:
+    app: telemetry-agent
+    component: agent
+spec:
+  selector:
+    matchLabels:
+      app: telemetry-agent
+  template:
+    metadata:
+      labels:
+        app: telemetry-agent
+        component: agent
+    spec:
+      tolerations:
+        - key: node-role.kubernetes.io/storage
+          operator: Exists
+          effect: NoSchedule
+      nodeSelector:
+        node-type: storage        # only run on storage nodes
+      hostNetwork: true           # access to host-level storage metrics
+      containers:
+        - name: agent
+          image: your-registry/io-workload-platform:latest
+          command:
+            - python
+            - -m
+            - agents.telemetry_agent.agent
+            - --mode
+            - synthetic            # replace with 'real' when array SDK is integrated
+            - --interval
+            - "5"
+          envFrom:
+            - configMapRef:
+                name: io-platform-config
+          env:
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"

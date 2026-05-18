@@ -1,0 +1,150 @@
+{
+  "model_path": "models/workload_classifier_latest.pkl",
+  "data_path": "data/sample/io_workload_data_sample.csv",
+  "n_samples": 99,
+  "metrics": {
+    "f1_macro": 0.968797,
+    "precision_macro": 0.968471,
+    "recall_macro": 0.969778,
+    "auc_macro_ovr": 0.998001
+  },
+  "per_class": {
+    "AI_Inference": {
+      "precision": 0.9411764705882353,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.9142857142857143,
+      "support": 18.0
+    },
+    "AI_Training": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 13.0
+    },
+    "Backup": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 27.0
+    },
+    "DB_OLTP": {
+      "precision": 0.9411764705882353,
+      "recall": 1.0,
+      "f1-score": 0.9696969696969697,
+      "support": 16.0
+    },
+    "VM": {
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1-score": 0.96,
+      "support": 25.0
+    },
+    "accuracy": 0.9696969696969697,
+    "macro avg": {
+      "precision": 0.9684705882352942,
+      "recall": 0.9697777777777776,
+      "f1-score": 0.9687965367965369,
+      "support": 99.0
+    },
+    "weighted avg": {
+      "precision": 0.9696969696969697,
+      "recall": 0.9696969696969697,
+      "f1-score": 0.9694171148716603,
+      "support": 99.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "AI_Inference",
+      "AI_Training",
+      "Backup",
+      "DB_OLTP",
+      "VM"
+    ],
+    "matrix": [
+      [
+        16,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        13,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        27,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        16,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        24
+      ]
+    ]
+  },
+  "confidence_histogram": {
+    "bins": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "counts": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      2,
+      3,
+      7,
+      84
+    ]
+  },
+  "feature_importance_shap": {
+    "queue_depth": 0.133719,
+    "throughput_mbps": 0.132945,
+    "iops": 0.129496,
+    "throughput_per_iops": 0.128777,
+    "latency_us": 0.0912,
+    "read_ratio": 0.07886,
+    "read_write_asymmetry": 0.069459,
+    "throughput_per_util": 0.069411,
+    "util_per_iops": 0.04675,
+    "block_size_kb": 0.041488,
+    "iops_per_queue_depth": 0.035789,
+    "disk_util_pct": 0.034932,
+    "latency_iops_product": 0.007175
+  },
+  "success_criteria": {
+    "min_f1_macro": 0.95,
+    "min_precision_macro": 0.95,
+    "min_recall_macro": 0.95
+  },
+  "gate_passed": true
+}
