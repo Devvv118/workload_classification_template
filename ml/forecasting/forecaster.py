@@ -114,22 +114,20 @@ class CapacityForecaster:
         df[ts_col] = pd.to_datetime(df[ts_col], utc=True)
         df = df.sort_values(ts_col)
 
-        # Convert timestamps to fractional days from first point
         t0 = df[ts_col].iloc[0]
         df["days_elapsed"] = (df[ts_col] - t0).dt.total_seconds() / 86400
 
         x = df["days_elapsed"].values
         y = df[util_col].values
 
-        # Linear regression
+        # linear regression
         coeffs = np.polyfit(x, y, deg=1)
-        slope = float(coeffs[0])   # %/day
+        slope = float(coeffs[0])  # perc per day
         intercept = float(coeffs[1])
 
         current_util = float(y[-1])
         current_x = float(x[-1])
 
-        # R² confidence
         y_pred = np.polyval(coeffs, x)
         ss_res = np.sum((y - y_pred) ** 2)
         ss_tot = np.sum((y - y.mean()) ** 2)

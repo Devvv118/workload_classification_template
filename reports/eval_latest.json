@@ -3,16 +3,16 @@
   "data_path": "data/sample/io_workload_data_sample.csv",
   "n_samples": 99,
   "metrics": {
-    "f1_macro": 0.968797,
-    "precision_macro": 0.968471,
-    "recall_macro": 0.969778,
-    "auc_macro_ovr": 0.998001
+    "f1_macro": 0.978253,
+    "precision_macro": 0.980543,
+    "recall_macro": 0.977778,
+    "auc_macro_ovr": 0.998549
   },
   "per_class": {
     "AI_Inference": {
-      "precision": 0.9411764705882353,
+      "precision": 1.0,
       "recall": 0.8888888888888888,
-      "f1-score": 0.9142857142857143,
+      "f1-score": 0.9411764705882353,
       "support": 18.0
     },
     "AI_Training": {
@@ -34,22 +34,22 @@
       "support": 16.0
     },
     "VM": {
-      "precision": 0.96,
-      "recall": 0.96,
-      "f1-score": 0.96,
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1-score": 0.9803921568627451,
       "support": 25.0
     },
-    "accuracy": 0.9696969696969697,
+    "accuracy": 0.9797979797979798,
     "macro avg": {
-      "precision": 0.9684705882352942,
-      "recall": 0.9697777777777776,
-      "f1-score": 0.9687965367965369,
+      "precision": 0.9805429864253394,
+      "recall": 0.9777777777777779,
+      "f1-score": 0.97825311942959,
       "support": 99.0
     },
     "weighted avg": {
-      "precision": 0.9696969696969697,
-      "recall": 0.9696969696969697,
-      "f1-score": 0.9694171148716603,
+      "precision": 0.9807806572512456,
+      "recall": 0.9797979797979798,
+      "f1-score": 0.9794558778515998,
       "support": 99.0
     }
   },
@@ -91,11 +91,11 @@
         0
       ],
       [
-        1,
         0,
         0,
         0,
-        24
+        0,
+        25
       ]
     ]
   },
@@ -120,26 +120,26 @@
       0,
       2,
       1,
-      2,
-      3,
-      7,
-      84
+      1,
+      4,
+      9,
+      82
     ]
   },
   "feature_importance_shap": {
-    "queue_depth": 0.133719,
-    "throughput_mbps": 0.132945,
-    "iops": 0.129496,
-    "throughput_per_iops": 0.128777,
-    "latency_us": 0.0912,
-    "read_ratio": 0.07886,
-    "read_write_asymmetry": 0.069459,
-    "throughput_per_util": 0.069411,
-    "util_per_iops": 0.04675,
-    "block_size_kb": 0.041488,
-    "iops_per_queue_depth": 0.035789,
-    "disk_util_pct": 0.034932,
-    "latency_iops_product": 0.007175
+    "iops": 0.121966,
+    "throughput_mbps": 0.113869,
+    "latency_us": 0.107563,
+    "queue_depth": 0.101781,
+    "read_write_asymmetry": 0.088346,
+    "read_ratio": 0.086856,
+    "throughput_per_iops": 0.084608,
+    "throughput_per_util": 0.083705,
+    "util_per_iops": 0.080796,
+    "iops_per_queue_depth": 0.047634,
+    "disk_util_pct": 0.043416,
+    "block_size_kb": 0.027554,
+    "latency_iops_product": 0.011905
   },
   "success_criteria": {
     "min_f1_macro": 0.95,
